@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>[포트폴리오 데모] 비앤씨마켓 두바이 디저트 기획전 (무한 마퀴 &amp; 2단 캐러셀)</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #f8f9fa;
+            font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif;
+        }
+
+        /* 포트폴리오 상단 안내 바 */
+        .portfolio-demo-bar {
+            background-color: #222;
+            color: #fff;
+            padding: 12px 16px;
+            text-align: center;
+            font-size: 13px;
+            line-height: 1.5;
+            position: sticky;
+            top: 0;
+            z-index: 999;
+        }
+        .portfolio-demo-bar span {
+            color: #ffd43b;
+            font-weight: bold;
+        }
+
+        .dubai-wrap {
+            width: 100%;
+            max-width: 1000px;
+            margin: 0 auto;
+            font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif;
+            color: #111;
+            background: #fff;
+        }
+
+        .dubai-wrap img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border: 0;
+        }
+
+        .dubai-wrap a {
+            display: block;
+            text-decoration: none;
+        }
+
+        .section { margin-top: 0; }
+
+        /* ================= 1. 두바이 5종 무한 롤링 ================= */
+        .flow-wrap { overflow: hidden; }
+
+        .flow-track {
+            display: flex;
+            width: 1000%;
+            animation: flowLeft 40s linear infinite;
+        }
+
+        .flow-item {
+            flex: 0 0 10%;
+            box-sizing: border-box;
+        }
+
+        .flow-item img {
+            display: block;
+            width: 100%;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        @keyframes flowLeft {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* ================= 3. 응용 디저트 ================= */
+        .slide-wrap {
+            position: relative;
+            overflow: hidden;
+            background: #fff;
+        }
+
+        .slide-track {
+            display: flex;
+            transition: transform .4s ease;
+        }
+
+        .slide-item {
+            flex: 0 0 50%;
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+
+        .slide-item a {
+            display: block;
+            line-height: 0;
+        }
+
+        .slide-item img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 0 !important;
+        }
+
+        /* 화살표 */
+        .arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.85);
+            color: #111;
+            font-size: 28px;
+            line-height: 52px;
+            text-align: center;
+            cursor: pointer;
+            z-index: 10;
+            user-select: none;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.18);
+            transition:
+                background 0.25s ease,
+                box-shadow 0.25s ease,
+                transform 0.25s ease;
+        }
+
+        .arrow.left { left: 12px; }
+        .arrow.right { right: 12px; }
+
+        /* 호버 효과 */
+        .arrow:hover {
+            background: rgba(255, 255, 255, 1);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.25);
+            transform: translateY(-50%) scale(1.08);
+        }
+
+        /* ================= 4. 포장 ================= */
+        .package-box img {
+            width: 100%;
+            display: block;
+        }
+
+        /* ================= 모바일 ================= */
+        @media (max-width: 640px) {
+            .flow-track { animation-duration: 120s; }
+            .slide-item { flex: 0 0 50%; }
+            .arrow {
+                width: 34px;
+                height: 34px;
+                line-height: 34px;
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- 포트폴리오 상단 안내 바 -->
+<div class="portfolio-demo-bar">
+    <strong>[Portfolio Demo]</strong> 두바이 디저트 기획전 랜딩 페이지 (CSS Keyframes 무한 마퀴 &amp; 2단 응용 디저트 슬라이더)<br>
+    <span>* 끊김 없는 무한 가로 흐르기(@keyframes) 트랙과 하단 응용 디저트 5종 2단(50% 폭) 수동 캐러셀을 테스트할 수 있습니다.</span>
+</div>
+
+<div class="dubai-wrap">
+
+  <!-- 상단 배너 -->
+  <img src="./dubai_main.png" alt="두바이 디저트 기획전 메인">
+
+  <!-- 1. 두바이 5종 -->
+  <div class="section">
+    <a href="https://www.bncmarket.com/shop/shopbrand.html?xcode=301&type=N&mcode=002" target="_blank" rel="noopener noreferrer">
+      <img src="./dubai_1.png" alt="두바이 5종 타이틀">
+    </a>
+
+    <div class="flow-wrap">
+      <div class="flow-track">
+        <div class="flow-item"><img src="./dubai_2_1.png" alt="두바이 라인업 1"></div>
+        <div class="flow-item"><img src="./dubai_2_2.png" alt="두바이 라인업 2"></div>
+        <div class="flow-item"><img src="./dubai_2_3.png" alt="두바이 라인업 3"></div>
+        <div class="flow-item"><img src="./dubai_2_4.png" alt="두바이 라인업 4"></div>
+        <div class="flow-item"><img src="./dubai_2_5.png" alt="두바이 라인업 5"></div>
+
+        <div class="flow-item"><img src="./dubai_2_1.png" alt="두바이 라인업 1"></div>
+        <div class="flow-item"><img src="./dubai_2_2.png" alt="두바이 라인업 2"></div>
+        <div class="flow-item"><img src="./dubai_2_3.png" alt="두바이 라인업 3"></div>
+        <div class="flow-item"><img src="./dubai_2_4.png" alt="두바이 라인업 4"></div>
+        <div class="flow-item"><img src="./dubai_2_5.png" alt="두바이 라인업 5"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. 재료 -->
+  <div class="section">
+    <img src="./dubai_3.png" alt="두바이 디저트 재료">
+  </div>
+
+  <!-- 3. 응용 디저트 -->
+  <div class="section">
+    <img src="./dubai_4.png" alt="두바이 응용 디저트 타이틀">
+
+    <div class="slide-wrap">
+      <div class="slide-track" id="dubaiSlide">
+        <div class="slide-item"><a href="https://www.bncmarket.com/shop/shopbrand.html?xcode=301&type=N&mcode=001&scode=001" target="_blank" rel="noopener noreferrer"><img src="./dubai_5_1.png" alt="응용 디저트 1"></a></div>
+        <div class="slide-item"><a href="https://www.bncmarket.com/shop/shopbrand.html?xcode=301&type=N&mcode=001&scode=002" target="_blank" rel="noopener noreferrer"><img src="./dubai_5_2.png" alt="응용 디저트 2"></a></div>
+        <div class="slide-item"><a href="https://www.bncmarket.com/shop/shopbrand.html?xcode=301&type=N&mcode=001&scode=003" target="_blank" rel="noopener noreferrer"><img src="./dubai_5_3.png" alt="응용 디저트 3"></a></div>
+        <div class="slide-item"><a href="https://www.bncmarket.com/shop/shopbrand.html?xcode=301&type=N&mcode=001&scode=004" target="_blank" rel="noopener noreferrer"><img src="./dubai_5_4.png" alt="응용 디저트 4"></a></div>
+        <div class="slide-item"><a href="https://www.bncmarket.com/shop/shopbrand.html?xcode=301&type=N&mcode=001&scode=005" target="_blank" rel="noopener noreferrer"><img src="./dubai_5_5.png" alt="응용 디저트 5"></a></div>
+      </div>
+
+      <div class="arrow left" id="prev">‹</div>
+      <div class="arrow right" id="next">›</div>
+    </div>
+  </div>
+
+  <!-- 4. 포장 -->
+  <div class="section">
+    <div class="package-box">
+      <a href="https://www.bncmarket.com/shop/shopbrand.html?xcode=301&type=N&mcode=003" target="_blank" rel="noopener noreferrer">
+        <img src="./dubai_6.png" alt="두바이 디저트 포장 패키지">
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const track = document.getElementById('dubaiSlide');
+  const prev = document.getElementById('prev');
+  const next = document.getElementById('next');
+  let index = 0;
+
+  function visible(){ return 2; }
+
+  function update(){
+    track.style.transform =
+      'translateX(-' + (index * (100 / visible())) + '%)';
+  }
+
+  next.onclick = function(){
+    if(index < track.children.length - visible()){
+      index++; update();
+    }
+  };
+  prev.onclick = function(){
+    if(index > 0){
+      index--; update();
+    }
+  };
+})();
+</script>
+
+</body>
+</html>
